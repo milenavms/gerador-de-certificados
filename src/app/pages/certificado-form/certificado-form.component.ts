@@ -13,9 +13,13 @@ import { CommonModule } from '@angular/common';
 export class CertificadoFormComponent {
   nome: string = '';
   atividade: string = '';
-  atividades: string[] = ["Configuracao com Angular CLI", "Configuracao com Angular CLI 2"];
+  atividades: string[] = [];
 
   campoInvalido(control: NgModel) {
     return control.invalid && control.touched;
+  }
+
+  formValido() {
+    return this.nome.length > 0 && this.atividades.length > 0;
   }
 }
