@@ -4,6 +4,6 @@
       <div class="fw-bold text-primary nome-aluno">Nome do aluno</div>
       <small class="text-muted small-data">21/12/25</small>
     </div>
-    <app-secundary-button [routerLink]="['/certificados', id]"></app-secundary-button>
+    <app-secundary-button (click)="redirecionaCertificado()"></app-secundary-button>
   </div>
 </div>
