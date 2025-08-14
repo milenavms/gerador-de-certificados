@@ -36,6 +36,9 @@ constructor(private certificadoService: CertificadoService) { }
   }
 
   adicionarAtividade(){
+    if (this.atividade.trim() === '') {
+      return;
+    }
     this.certificado.atividades.push(this.atividade);
     this.atividade = '';
   }

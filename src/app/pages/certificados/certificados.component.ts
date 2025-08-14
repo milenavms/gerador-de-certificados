@@ -8,7 +8,7 @@ import { Certificado } from '../../interfaces/certificados';
 
 @Component({
   selector: 'app-certificados',
-  imports: [ItemCertificadoComponent, SecundaryButtonComponent, RouterLink],
+  imports: [ItemCertificadoComponent],
   templateUrl: './certificados.component.html',
   styleUrl: './certificados.component.css'
 })
