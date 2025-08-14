@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild, viewChild } from '@angular/core';
 import { SecundaryButtonComponent } from "../../_components/secundary-button/secundary-button.component";
 import { PrimaryButtonComponent } from "../../_components/primary-button/primary-button.component";
-import { FormsModule, NgModel } from '@angular/forms';
+import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Certificado } from '../../interfaces/certificados';
+import { CertificadoService } from '../../_services/certificado.service';
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-certificado-form',
@@ -12,9 +14,14 @@ import { Certificado } from '../../interfaces/certificados';
   styleUrl: './certificado-form.component.css'
 })
 export class CertificadoFormComponent {
+constructor(private certificadoService: CertificadoService) { }
+
   atividade: string = '';
 
+  @ViewChild('form') form!: NgForm;
+
   certificado: Certificado = {
+    id: '',
     nome: '',
     atividades: [],
     dataEmissao: '',
@@ -25,7 +32,7 @@ export class CertificadoFormComponent {
   }
 
   formValido() {
-    return this.certificado.nome.length > 0 && this.certificado.atividades.length > 0;
+    return this.certificado.nome?.length > 0 && this.certificado.atividades?.length > 0;
   }
 
   adicionarAtividade(){
@@ -42,6 +49,13 @@ export class CertificadoFormComponent {
       return
     }
     this.certificado.dataEmissao = this.dataAtual()
+    this.certificado.id = uuidv4();
+
+    this.certificadoService.adicionarCertificados(this.certificado);
+
+    this.certificado = this.estadoInicialCertificado();
+
+    this.form.resetForm();
 
   }
 
@@ -53,5 +67,14 @@ export class CertificadoFormComponent {
 
     const dataFormatada = `${dia}/${mes}/${ano}`;
     return dataFormatada;
+  }
+
+  estadoInicialCertificado(): Certificado {
+    return {
+      id: '',
+      nome: '',
+      atividades: [],
+      dataEmissao: '',
+    };
   }
 }

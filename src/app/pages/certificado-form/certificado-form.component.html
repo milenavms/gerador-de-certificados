@@ -21,7 +21,7 @@
         <label for="atividade" class="form-label">Atividade:</label>
         <input [(ngModel)]="atividade"  #atividadeRef="ngModel" maxlength="50" name="atividade" id="atividade" type="text" class="form-control custom-input " placeholder="Atividade exercida">
       </div>
-      <app-secundary-button (click)="adicionarAtividade()" [disabled]="atividade.length == 0" textoBotao="Adicionar" phClass="ph ph-plus"></app-secundary-button>
+      <app-secundary-button (click)="adicionarAtividade()" [disabled]="!atividade || atividade.length == 0" textoBotao="Adicionar" phClass="ph ph-plus"></app-secundary-button>
     </div>
     <div class="atividade-group">
       <label class="form-label">Lista de atividades</label>
