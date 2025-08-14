@@ -16,7 +16,8 @@ export class CertificadoFormComponent {
 
   certificado: Certificado = {
     nome: '',
-    atividades: []
+    atividades: [],
+    dataEmissao: '',
   };
 
   campoInvalido(control: NgModel) {
@@ -40,6 +41,17 @@ export class CertificadoFormComponent {
     if (!this.formValido()) {
       return
     }
+    this.certificado.dataEmissao = this.dataAtual()
 
+  }
+
+  dataAtual() {
+    const data = new Date();
+    const dia = String(data.getDate()).padStart(2, '0');
+    const mes = String(data.getMonth() + 1).padStart(2, '0'); // Janeiro é 0
+    const ano = data.getFullYear();
+
+    const dataFormatada = `${dia}/${mes}/${ano}`;
+    return dataFormatada;
   }
 }
