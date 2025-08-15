@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { Certificado } from '../../interfaces/certificados';
 import { CertificadoService } from '../../_services/certificado.service';
 import { v4 as uuidv4 } from 'uuid';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-certificado-form',
@@ -14,7 +15,7 @@ import { v4 as uuidv4 } from 'uuid';
   styleUrl: './certificado-form.component.css'
 })
 export class CertificadoFormComponent {
-constructor(private certificadoService: CertificadoService) { }
+constructor(private certificadoService: CertificadoService, private route: Router) { }
 
   atividade: string = '';
 
@@ -56,9 +57,7 @@ constructor(private certificadoService: CertificadoService) { }
 
     this.certificadoService.adicionarCertificados(this.certificado);
 
-    this.certificado = this.estadoInicialCertificado();
-
-    this.form.resetForm();
+    this.route.navigate(['/certificados', this.certificado.id]);
 
   }
 

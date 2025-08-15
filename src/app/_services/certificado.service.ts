@@ -11,7 +11,7 @@ export class CertificadoService {
   constructor() { }
 
   adicionarCertificados(certificado: Certificado) {
-    this.certificados.push({...certificado});
+    this.certificados.unshift({...certificado});
     localStorage.setItem('certificados', JSON.stringify(this.certificados));
     console.log('Certificado adicionado:',this.certificados);
   }

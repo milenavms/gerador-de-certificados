@@ -4,8 +4,9 @@
       <i class="ph ph-arrow-left"></i>
       <p class="m-0">Voltar</p>
    </div>
-  <app-secundary-button></app-secundary-button>
+  <app-secundary-button phClass="ph ph-download-simple" textoBotao="Download"></app-secundary-button>
   </div>
+  @if (certificado) {
   <div class="certificado d-flex justify-content-center align-items-center">
     <img class="icone-medalha" src="certificate/certificate_ribbon.png" alt="icone da medalha">
     <div class="conteudo-certificado">
@@ -15,13 +16,15 @@
            <h1>CERTIFICADO DE CONCLUSAO</h1>
           <p>Este certificado comprova que</p>
         </div>
-        <p class="nome-aluno">Ana Silva</p>
+        <p class="nome-aluno">{{certificado.nome}}</p>
         <div>
           <p class="lista-atividade-titulo">Concluiu com sucesso as seguintes atividades:</p>
-          <p class="lista-atividade">Initroducao a computacao</p>
+          <p class="lista-atividade">{{certificado.atividades.join(', ')}}</p>
         </div>
       </div>
-      <p class="data-emissao">Emitido em 13/12/12</p>
+      <p class="data-emissao">{{certificado.dataEmissao}}</p>
       </div>
   </div>
+  }
+
 </div>
