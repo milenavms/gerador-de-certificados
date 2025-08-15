@@ -19,6 +19,5 @@ export class AppComponent implements OnInit {
     const certificados = localStorage.getItem('certificados');
 
     this.certificadoService.certificados = certificados ? JSON.parse(certificados) : [];
-    console.log('Certificados carregados do localStorage:', this.certificadoService.certificados);
   }
 }
